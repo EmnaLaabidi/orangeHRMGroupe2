@@ -3,15 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests.EmployeeTest">
+      <class name="tests.TC001_TesterLaConnexionAvecdesInformationsValides">
         <methods>
-          <include name="setUp"/>
-          <include name="tearDown"/>
-          <include name="beforeSuite"/>
-          <include name="searchEmployee"/>
-          <include name="afterSuite"/>
+          <include name="testLoginValide"/>
         </methods>
-      </class> <!-- tests.EmployeeTest -->
+      </class> <!-- tests.TC001_TesterLaConnexionAvecdesInformationsValides -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

@@ -1,15 +1,25 @@
 package pages;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class LoginPage {
 WebDriverWait wait; // Ce variable permet de gérer l'attente sur la page web
+private WebDriver driver;
+public LoginPage(WebDriver driver) {
+    this.driver = driver;
+    wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+}
 private final By NomUtilisateur = By.name("username");
 private final By MotDePasse = By.name("password");
 private final By BouttonDeLogin = By.xpath("//button[@type='submit']");
-
+private final By dashboardTitle = By.xpath("//*[@id=\"app\"]/div[1]/div[1]/header/div[1]/div[1]/span/h6");
+private final By userProfile = By.className("Richard Dan");
+private final By errorMessage = By.xpath("//p[contains(text(),'Invalid')]");
 
 public boolean isUserNameDisplayed() { //cette fonction permet de vérifier l'affichage du champ username
 	return wait.until(ExpectedConditions.visibilityOfElementLocated(NomUtilisateur)).isDisplayed();
@@ -31,14 +41,25 @@ public boolean isLoginEnabled() {
 }
 
 public void EntrerNomUtilisateur(String UsernameValue) {
-	wait.until(ExpectedConditions.visibilityOfElementLocated(NomUtilisateur)).sendKeys(UsernameValue); // cette fonction permet de saisir une valeur dans un champ Input
+	wait.until(ExpectedConditions.visibilityOfElementLocated(NomUtilisateur)).sendKeys(UsernameValue); // Vérifie que le champ username est visible à l’écran
 }
 
 public void EntrerMotDePasse(String PasswordValue) {
-	wait.until(ExpectedConditions.visibilityOfElementLocated(MotDePasse)).sendKeys(PasswordValue); // cette fonction permet de saisir une valeur dans un champ Input
+	wait.until(ExpectedConditions.visibilityOfElementLocated(MotDePasse)).sendKeys(PasswordValue); // Vérifie que le champ Password est visible à l’écran
 }
 
 public void ClikSurLogin() {
-	wait.until(ExpectedConditions.visibilityOfElementLocated(BouttonDeLogin)).click();// cette fonction permet de cliquer sur un boutton
+	wait.until(ExpectedConditions.visibilityOfElementLocated(BouttonDeLogin)).click();// Vérifie que le champ Login est visible à l’écran
+}
+public boolean isDashboardDisplayed() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(dashboardTitle)).isDisplayed();// Vérifie que tu es arrivé sur la page Dashboard
+}
+
+public boolean isUserProfileDisplayed() {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(userProfile)).isDisplayed(); //Vérifie que l’utilisateur est connecté (nom affiché en haut)
+}
+
+public boolean isErrorDisplayed() {
+    return !driver.findElements(errorMessage).isEmpty(); //Vérifie s’il y a un message d’erreur
 }
 }
